@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 import { portfolioData } from './data';
 import { Section } from './components/Section';
@@ -8,7 +7,10 @@ const App: React.FC = () => {
   const [chatOpen, setChatOpen] = useState(false);
   const [chatInput, setChatInput] = useState('');
   const [chatMessages, setChatMessages] = useState<{role: 'user' | 'ai', text: string}[]>([
-    { role: 'ai', text: "Hello! I'm Tendai's AI assistant. Ask me about his work experience." }
+    {
+      role: 'ai',
+      text: "Hello! I'm Tendai's AI Assistant. Ask me about his production Gemini MCP agents, forecasting microservices, SAP workflows, or full-stack engineering."
+    }
   ]);
   const [isTyping, setIsTyping] = useState(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
@@ -37,7 +39,13 @@ const App: React.FC = () => {
       setChatMessages(prev => [...prev, { role: 'ai', text: aiResponse }]);
     } catch (err) {
       console.error("Chat error:", err);
-      setChatMessages(prev => [...prev, { role: 'ai', text: "I apologize, I'm having trouble connecting right now. Please reach out to Tendai on LinkedIn for a direct conversation." }]);
+      setChatMessages(prev => [
+        ...prev,
+        {
+          role: 'ai',
+          text: "I apologize, I'm having trouble connecting right now. Please reach out to Tendai on LinkedIn for a direct conversation."
+        }
+      ]);
     } finally {
       setIsTyping(false);
     }
@@ -72,12 +80,12 @@ const App: React.FC = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
             </span>
-            Software Engineer
+            Software Engineer &amp; Applied AI Systems
           </div>
           <h1 className="text-6xl md:text-8xl font-black leading-[0.9] tracking-tighter">
             Architecting <br/>
-            <span className="gradient-text">Efficient</span> <br/>
-            Solutions.
+            <span className="gradient-text">Production</span> <br/>
+            Systems.
           </h1>
           <p className="text-xl text-gray-400 max-w-xl leading-relaxed font-medium">
             {portfolioData.summary}
@@ -86,27 +94,30 @@ const App: React.FC = () => {
             <a href="#projects" className="px-10 py-4 bg-white text-black rounded-xl font-bold hover:bg-gray-200 transition-all shadow-xl shadow-white/5">
               View Work
             </a>
-            <a href={portfolioData.socials.linkedin} target="_blank" className="px-10 py-4 glass-effect border border-white/10 rounded-xl font-bold hover:bg-white/5 transition-all">
+            <a href={portfolioData.socials.linkedin} target="_blank" rel="noreferrer" className="px-10 py-4 glass-effect border border-white/10 rounded-xl font-bold hover:bg-white/5 transition-all">
               LinkedIn
+            </a>
+            <a href={portfolioData.socials.github} target="_blank" rel="noreferrer" className="px-10 py-4 glass-effect border border-white/10 rounded-xl font-bold hover:bg-white/5 transition-all">
+              GitHub
             </a>
           </div>
         </div>
-        
+
         <div className="relative group flex justify-center lg:justify-end">
           <div className="absolute -inset-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl blur-3xl opacity-20 group-hover:opacity-30 transition duration-1000"></div>
           <div className="relative w-full max-w-md aspect-[4/5] bg-zinc-900 rounded-3xl overflow-hidden glass-effect float-animation shadow-2xl">
-             <img 
-                src={portfolioData.socials.profileImage} 
-                alt={portfolioData.name} 
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = `https://api.dicebear.com/7.x/avataaars/svg?seed=Tendai&backgroundColor=050505`;
-                }}
-             />
-             <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
-                <div className="text-2xl font-black tracking-tight">{portfolioData.name}</div>
-                <div className="text-sm font-mono text-blue-400">{portfolioData.title}</div>
-             </div>
+            <img
+              src={portfolioData.socials.profileImage}
+              alt={portfolioData.name}
+              className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = `https://api.dicebear.com/7.x/avataaars/svg?seed=Tendai&backgroundColor=050505`;
+              }}
+            />
+            <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+              <div className="text-2xl font-black tracking-tight">{portfolioData.name}</div>
+              <div className="text-sm font-mono text-blue-400">{portfolioData.title}</div>
+            </div>
           </div>
         </div>
       </section>
@@ -116,9 +127,9 @@ const App: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { title: "Engineering", items: portfolioData.skills.programming, color: "text-blue-400", icon: "M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" },
-            { title: "ERP & Systems", items: portfolioData.skills.erp, color: "text-purple-400", icon: "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" },
-            { title: "Infrastructure", items: portfolioData.skills.tools, color: "text-emerald-400", icon: "M13 10V3L4 14h7v7l9-11h-7z" },
-            { title: "Strategy", items: portfolioData.skills.business, color: "text-orange-400", icon: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" }
+            { title: "ERP & Workflows", items: portfolioData.skills.erp, color: "text-purple-400", icon: "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" },
+            { title: "Cloud, AI & Data", items: portfolioData.skills.tools, color: "text-emerald-400", icon: "M13 10V3L4 14h7v7l9-11h-7z" },
+            { title: "ML & Strategy", items: portfolioData.skills.business, color: "text-orange-400", icon: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" }
           ].map((cat, idx) => (
             <div key={idx} className="p-8 rounded-3xl glass-effect border border-white/5 hover:border-white/10 transition-all flex flex-col items-start gap-6">
               <div className={`w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center ${cat.color}`}>
@@ -145,9 +156,9 @@ const App: React.FC = () => {
           {featuredProjects.map((project) => (
             <div key={project.id} className="group glass-effect rounded-3xl overflow-hidden border border-white/5 hover:border-blue-500/30 transition-all flex flex-col shadow-2xl">
               <div className="aspect-video bg-zinc-900 relative overflow-hidden">
-                <img 
-                  src={project.image} 
-                  alt={project.title} 
+                <img
+                  src={project.image}
+                  alt={project.title}
                   className="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-all duration-700 scale-100 group-hover:scale-105"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = `https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000`;
@@ -164,7 +175,7 @@ const App: React.FC = () => {
               <div className="p-10 space-y-6 flex-grow flex flex-col">
                 <h3 className="text-3xl font-black group-hover:text-blue-400 transition-colors tracking-tight">{project.title}</h3>
                 <p className="text-gray-400 leading-relaxed font-medium flex-grow">{project.description}</p>
-                
+
                 <div className="grid grid-cols-2 gap-3">
                   {project.metrics?.map((m, i) => (
                     <div key={i} className="flex items-center gap-2 text-xs font-bold text-blue-400 bg-blue-500/5 px-4 py-2.5 rounded-xl border border-blue-500/10">
@@ -175,13 +186,13 @@ const App: React.FC = () => {
 
                 <div className="pt-6 flex gap-4">
                   {project.link && (
-                    <a href={project.link} target="_blank" className="flex-1 text-center py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all">
+                    <a href={project.link} target="_blank" rel="noreferrer" className="flex-1 text-center py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all">
                       Visit Project
                     </a>
                   )}
                   {project.github && (
-                    <a href={project.github} target="_blank" className="p-3 glass-effect rounded-xl hover:bg-white/5 transition-all">
-                       <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                    <a href={project.github} target="_blank" rel="noreferrer" className="p-3 glass-effect rounded-xl hover:bg-white/5 transition-all">
+                      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                     </a>
                   )}
                 </div>
@@ -201,7 +212,7 @@ const App: React.FC = () => {
                   <div className="text-sm font-mono text-blue-500 font-bold mb-2">{exp.duration}</div>
                   <div className="text-gray-500 text-xs font-medium uppercase tracking-widest">{exp.location}</div>
                   {exp.isCurrent && (
-                    <div className="mt-4 inline-block px-3 py-1 bg-blue-500 text-white text-[10px] font-black uppercase rounded-full tracking-tighter">Most Recent Role</div>
+                    <div className="mt-4 inline-block px-3 py-1 bg-blue-500 text-white text-[10px] font-black uppercase rounded-full tracking-tighter">Current Role</div>
                   )}
                 </div>
                 <div className="flex-1 space-y-6">
@@ -218,7 +229,7 @@ const App: React.FC = () => {
                     ))}
                   </ul>
                   {exp.link && (
-                    <a href={exp.link} target="_blank" className="inline-flex items-center gap-2 text-sm font-black text-blue-500 hover:text-blue-400">
+                    <a href={exp.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-black text-blue-500 hover:text-blue-400">
                       {exp.linkText || "View Details"}
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                     </a>
@@ -231,38 +242,38 @@ const App: React.FC = () => {
       </Section>
 
       {/* Credentials */}
-      <Section id="credentials" title="Recognition">
+      <Section id="credentials" title="Certifications &amp; Impact">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-           {portfolioData.certifications.map(cert => (
-              <div key={cert.id} className="p-8 glass-effect rounded-3xl border border-white/5 hover:bg-white/5 transition-all">
-                <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6 text-blue-400">
-                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-                </div>
-                <h4 className="font-black text-white text-xl mb-2">{cert.name}</h4>
-                <p className="text-sm text-gray-500 font-bold">{cert.issuer} • {cert.date}</p>
+          {portfolioData.certifications.map(cert => (
+            <div key={cert.id} className="p-8 glass-effect rounded-3xl border border-white/5 hover:bg-white/5 transition-all">
+              <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6 text-blue-400">
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
               </div>
-           ))}
-           {portfolioData.honors.map(honor => (
-              <div key={honor.id} className="p-8 bg-blue-600/5 rounded-3xl border border-blue-600/10 hover:bg-blue-600/10 transition-all">
-                <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center mb-6 text-blue-400 font-black">ROI</div>
-                <h4 className="font-black text-blue-400 text-xl mb-2">{honor.title}</h4>
-                <p className="text-sm text-gray-400 font-medium">{honor.description}</p>
-                <div className="mt-4 text-[10px] font-mono font-black text-blue-500/50">{honor.date}</div>
-              </div>
-           ))}
+              <h4 className="font-black text-white text-xl mb-2">{cert.name}</h4>
+              <p className="text-sm text-gray-500 font-bold">{cert.issuer} • {cert.date}</p>
+            </div>
+          ))}
+          {portfolioData.honors.map(honor => (
+            <div key={honor.id} className="p-8 bg-blue-600/5 rounded-3xl border border-blue-600/10 hover:bg-blue-600/10 transition-all">
+              <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center mb-6 text-blue-400 font-black">ROI</div>
+              <h4 className="font-black text-blue-400 text-xl mb-2">{honor.title}</h4>
+              <p className="text-sm text-gray-400 font-medium">{honor.description}</p>
+              <div className="mt-4 text-[10px] font-mono font-black text-blue-500/50">{honor.date}</div>
+            </div>
+          ))}
         </div>
       </Section>
 
       {/* Additional Projects (No images) at the bottom */}
-      <Section id="additional-projects" title="Technical Contributions">
+      <Section id="additional-projects" title="Production Systems &amp; Architecture">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {extraProjects.map((project) => (
             <div key={project.id} className="p-8 glass-effect rounded-[32px] border border-white/5 hover:border-white/20 transition-all flex flex-col justify-between group">
               <div className="space-y-4">
                 <div className="flex flex-wrap gap-2">
-                   {project.tags.map(tag => (
-                      <span key={tag} className="text-[10px] font-mono text-blue-400 bg-blue-400/10 px-2 py-0.5 rounded-md border border-blue-400/20">{tag}</span>
-                   ))}
+                  {project.tags.map(tag => (
+                    <span key={tag} className="text-[10px] font-mono text-blue-400 bg-blue-400/10 px-2 py-0.5 rounded-md border border-blue-400/20">{tag}</span>
+                  ))}
                 </div>
                 <h3 className="text-2xl font-black group-hover:text-blue-400 transition-colors">{project.title}</h3>
                 <p className="text-sm text-gray-400 leading-relaxed font-medium">{project.description}</p>
@@ -295,13 +306,13 @@ const App: React.FC = () => {
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
               </button>
             </div>
-            
+
             <div className="flex-grow overflow-y-auto p-6 space-y-6 custom-scrollbar">
               {chatMessages.map((msg, i) => (
                 <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                   <div className={`max-w-[88%] px-5 py-3.5 rounded-2xl text-sm font-medium leading-relaxed ${
-                    msg.role === 'user' 
-                      ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/10' 
+                    msg.role === 'user'
+                      ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/10'
                       : 'bg-white/5 text-gray-300 border border-white/10'
                   }`}>
                     {msg.text}
@@ -324,11 +335,11 @@ const App: React.FC = () => {
 
             <form onSubmit={handleSendMessage} className="p-6 bg-black/40 border-t border-white/10">
               <div className="relative">
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
-                  placeholder="Ask about Tendai's projects..."
+                  placeholder="Ask about Tendai's AI systems or stack..."
                   className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 pr-14 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500/30 transition-all placeholder:text-gray-600 text-white"
                 />
                 <button type="submit" className="absolute right-3 top-3 p-2 text-blue-500 hover:text-white transition-colors" disabled={isTyping}>
@@ -338,7 +349,7 @@ const App: React.FC = () => {
             </form>
           </div>
         )}
-        
+
         {!chatOpen && (
           <div className="mb-1 mr-2 px-4 py-2 bg-blue-600 text-white text-[10px] md:text-xs font-black uppercase tracking-widest rounded-full shadow-2xl shadow-blue-600/20 animate-bounce relative whitespace-nowrap pointer-events-none">
             Ask me anything about Tendai
@@ -346,7 +357,7 @@ const App: React.FC = () => {
           </div>
         )}
 
-        <button 
+        <button
           onClick={() => setChatOpen(!chatOpen)}
           className="group w-16 h-16 md:w-20 md:h-20 bg-blue-600 rounded-[24px] shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-300 ring-8 ring-blue-500/10 relative"
           aria-label="Toggle AI Assistant"
@@ -364,10 +375,10 @@ const App: React.FC = () => {
 
       <footer className="py-20 px-6 border-t border-white/5 mt-40">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-           <div className="text-3xl font-black tracking-tighter text-white">TENDAI<span className="text-blue-500">.</span>NY</div>
-           <div className="text-sm font-mono text-gray-500 font-bold uppercase tracking-widest">
-             Built for Impact. © {new Date().getFullYear()}
-           </div>
+          <div className="text-3xl font-black tracking-tighter text-white">TENDAI<span className="text-blue-500">.</span>NY</div>
+          <div className="text-sm font-mono text-gray-500 font-bold uppercase tracking-widest">
+            Built for Impact. © {new Date().getFullYear()}
+          </div>
         </div>
       </footer>
     </div>
