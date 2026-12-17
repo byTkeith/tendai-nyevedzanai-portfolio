@@ -1,57 +1,90 @@
-
 import { PortfolioData } from './types';
 
 export const portfolioData: PortfolioData = {
-  name: "Tendai K. Nyevedzanai",
-  title: "Software Engineer & Solutions Consultant",
-  summary: "High-value Software Engineer specializing in bridging legacy business systems with modern AI architectures. Proven track record in delivering measurable ROI, including 20% revenue preservation and 40% efficiency gains through strategic software consultancy and full-stack engineering.",
-  yearsOfExperience: "Professional Engineering & Consultancy",
+  name: "Tendai (Keith) Nyevedzanai",
+  title: "Full-Stack Software Engineer & Data Scientist",
+  summary:
+    "Software Engineer and Data Scientist specializing in decoupled backend microservices, enterprise SQL warehouses, and production Agentic AI. Currently serving as the sole in-house engineer and data lead for a national manufacturer—delivering 99.09% live revenue forecast accuracy, >40% query latency reductions, and natural-language Gemini MCP executive platforms.",
+  yearsOfExperience: "2+ Years Production Engineering & Applied AI",
   skills: {
-    programming: ["Python (Django)", "Java", "C#", "JavaScript (React)", "SQL"],
-    erp: ["SAP S/4HANA Private Cloud Practitioner", "SAP HR/Payroll", "S4HANA Process Optimization"],
-    tools: ["REST Framework", "Google Cloud API", "Vercel", "Git", "PostgreSQL", "Tailwind CSS"],
-    business: ["Process Improvement", "ROI Analysis", "Workflow Automation", "Problem Analysis", "Technical Consultancy"]
+    programming: [
+      "Python (FastAPI, Django)",
+      "Java & C# (.NET)",
+      "TypeScript & JavaScript",
+      "React, Vite & Next.js",
+      "SQL / T-SQL"
+    ],
+    erp: [
+      "SAP S/4HANA Private Cloud",
+      "SAP HR Workflow Engineering",
+      "ERP Data Decoupling",
+      "BPMN Process Optimization",
+      "Legacy POS-to-SQL ELT"
+    ],
+    tools: [
+      "AWS (Amazon Bedrock)",
+      "Google Cloud & Gemini MCP",
+      "SQL Server & Google BigQuery",
+      "Express.js & Node.js",
+      "Docker, Git & CI/CD",
+      "Power BI"
+    ],
+    business: [
+      "Time-Series Forecasting (SARIMAX, VAR, XGBoost)",
+      "Monte Carlo Simulation",
+      "Inventory & Safety-Stock Modeling",
+      "Executive Stakeholder Alignment",
+      "ROI & KPI Frameworks"
+    ]
   },
   experience: [
     {
       id: "ogc",
-      role: "Data Scientist",
-      company: "O'grady Coatings",
-      location: "Mpumalanga",
-      duration: "January 2026-present",
+      role: "Data Scientist & Systems Developer (Contract)",
+      company: "O'Grady Coatings (Pty) Ltd",
+      location: "Hybrid, South Africa",
+      duration: "Nov 2025 – Present",
       isCurrent: true,
       description: [
-        "implemented complex trend forecasting models such as MONTE CARLO, XGBOOST etc.",
-        "Introduced the use of inhouse LLMs for trend forecasting.",
-        "Building MCPs for better data visualisation, and data driven decession making.",
-        "Implementing interactive reporting tools to track key performance indicators."
+        "Sole in-house software engineer and data scientist reporting directly to the CEO; own core data infrastructure, decoupled microservices, and internal AI platforms end-to-end.",
+        "Architected a production FastAPI forecasting microservice (SARIMAX, VAR, XGBoost, and Monte Carlo simulation) over 2.7M+ SQL Server records across 7,289 SKUs—achieving 99.09% factory revenue accuracy and 94.84% warehouse unit accuracy while preventing a 2,100+ drum stockout.",
+        "Engineered a full-stack executive BI platform (React, Vite, Express, FastAPI) powered by Google Gemini tool-calling agents and the Model Context Protocol (MCP), cutting executive data analysis turnaround from days to minutes (>86% faster).",
+        "Built and optimized automated Python and T-SQL data-ingestion pipelines decoupled from transactional ERP layers, reducing executive dashboard query latency by over 40%."
       ]
     },
     {
       id: "aos",
-      role: "Software Engineer Intern",
+      role: "Software Developer (Contract)",
       company: "Art of Scale",
       location: "Cape Town",
-      duration: "April 2025 - November 2025",
+      duration: "Apr 2025 – Oct 2025",
       isCurrent: false,
       description: [
-        "Architecting Python-based automation frameworks for high-growth SMEs.",
-        "Optimizing complex business logic to handle scalable data structures.",
-        "Consulting on digital transformation roadmaps for industrial stakeholders.",
-        "Implementing automated reporting tools to track key performance indicators across distributed teams."
+        "Developed Python and Java backend automation services to replace manual client processes, accelerating turnaround across financial and operational engagements.",
+        "Integrated core backend subsystems with legacy third-party REST APIs while enforcing strict data validation, error handling, and transactional consistency.",
+        "Performed cross-system data cleansing, schema mapping, and automated KPI reporting across distributed workflows."
       ]
     },
-
     {
       id: "cct",
-      role: "Project Lead (Consultancy)",
+      role: "Systems & Process Analyst (Capstone Lead)",
       company: "City of Cape Town",
       location: "Cape Town",
-      duration: "2025",
+      duration: "Feb 2025 – Mar 2025",
       description: [
-        "Led process improvement analysis focusing on deep-seated workflow bottlenecks.",
-        "Redesigned the SAP HR sick leave workflow, cutting turnaround time by 40% for city-wide personnel management.",
-        "Applied problem analysis principles as a software consultant to resolve monthly backlogs."
+        "Led statistical process mining and bottleneck analysis on municipal SAP HR sick-leave case data.",
+        "Redesigned validation rules and case-routing logic, increasing workflow transaction throughput by 40%, eliminating a monthly backlog, and cutting turnaround time from 5 to 3 business days."
+      ]
+    },
+    {
+      id: "glammys",
+      role: "Frontend & Analytics Developer",
+      company: "Glammys Executive Suites",
+      location: "Remote / Hybrid, Sandton",
+      duration: "Nov 2024 – Jan 2025",
+      description: [
+        "Engineered responsive operational hospitality dashboards tracking occupancy and revenue, improving frontend load speed and UI responsiveness by ~30%.",
+        "Built an AI-driven guest relations engine and secure administrative dashboard for real-time pricing, inventory, and booking management."
       ]
     },
     {
@@ -59,42 +92,31 @@ export const portfolioData: PortfolioData = {
       role: "Software Engineer Intern",
       company: "SOZO Labs",
       location: "Stellenbosch",
-      duration: "2024",
+      duration: "Jun 2024 – Jul 2024",
       description: [
-        "Developed interactive game mechanics and backend logic for educational platforms.",
-        "Optimized software performance for educational media in an Agile environment.",
-        "Engineered Twitch-integrated social gaming elements, improving user engagement metrics."
+        "Maintained and debugged C# application logic and backend telemetry for interactive 3D Unity learning simulations, optimizing runtime execution.",
+        "Engineered Twitch-integrated interactive social gaming elements in an Agile environment."
       ],
       link: "https://tenke-keith.itch.io/on-edge",
       linkText: "View Game on Itch.io"
-    },
-    {
-      id: "GLAMMYS EXECUTIVE SUITES",
-      role: "Web Development Intern",
-      company: "GLAMMYS PRY(LTD)",
-      location: "Sandton",
-      duration: "2024",
-      description: [
-        "Designed and deployed an AI-driven guest relations engine reducing manual inquiry response time.",
-        "Engineered a secure administrative dashboard for price, description, and inventory management.",
-        "Modernized the brand's digital presence with a mobile-first, refined UI compliant with current industry standards."
-      ]
     }
   ],
   projects: [
     {
       id: "ai-reader",
-      title: "AI Literacy & Pronunciation Tutor",
-      description: "Capstone project assisting in literacy improvement. Uses Levenshtein distance for phoneme matching to provide real-time pronunciation feedback. Developed with Django and React.",
-      tags: ["Django", "React", "RESTful", "Levenshtein Distance"],
-      metrics: ["Real-time Phoneme Matching", "NLP Integration"],
+      title: "Generative AI Reading & Evaluation Engine",
+      description:
+        "Full-stack NLP platform integrating AWS Amazon Bedrock foundation models with a Python REST API to generate dynamic reading-comprehension assessments, schema-enforced scoring metrics, and real-time user telemetry (alongside Levenshtein phoneme matching in Django/React).",
+      tags: ["AWS Bedrock", "Python REST API", "Django", "React"],
+      metrics: ["Schema-Enforced Scoring", "Real-Time Telemetry"],
       image: "/images/ai-reader.jpeg",
       github: "https://github.com/byTkeith"
     },
     {
       id: "biometric",
       title: "Guest Biometric Submission App",
-      description: "Automated biometric and ID form completion app for building management. Cut wait times by 40%. Implemented Google API diversion for traffic management after HTTP portal changes.",
+      description:
+        "Automated biometric and ID form completion platform for building management. Reduced check-in wait times by 40% and implemented Google API traffic diversion following HTTP portal changes.",
       tags: ["JavaScript", "Google API", "Vercel", "Automation"],
       metrics: ["40% Wait Time Reduction", "Building Mgmt Automation"],
       image: "/images/biometric.jpeg",
@@ -103,35 +125,66 @@ export const portfolioData: PortfolioData = {
     {
       id: "ai-accommodation",
       title: "AI Guest Relations Engine",
-      description: "A refined accommodation website featuring an AI engine where guests receive intelligent, instant replies about booking and facilities.",
-      tags: ["AI Engine", "Secure Login", "Admin Dashboard"],
+      description:
+        "Refined hospitality web platform for Sandton Exclusive Accommodation featuring an AI guest-reply engine for instant booking inquiries and a secure administrative dashboard.",
+      tags: ["AI Engine", "Secure Auth", "Admin Dashboard"],
       metrics: ["Secure Price Management", "Automated Guest Support"],
       image: "/images/accommodation.jpeg",
       link: "https://glammys-website.vercel.app/"
     },
     {
-      id: "proj-mgmt-csharp",
-      title: "Enterprise Project Management Tool",
-      description: "Custom management tool using C#, Next.js, and MySQL to track employees, resource allocation, and automated salary/payroll tracking.",
-      tags: ["C#", "Next.js", "MySQL", "Salary Tracking"],
-      metrics: ["Employee Allocation", "Payroll Automation"]
+      id: "forecasting-mcp",
+      title: "Enterprise Forecasting & Gemini MCP Agent",
+      description:
+        "Production multi-model forecasting microservice (SARIMAX, VAR, XGBoost, Monte Carlo) paired with a natural-language Google Gemini Model Context Protocol (MCP) agent over a 2.7M+ row SQL Server warehouse.",
+      tags: ["FastAPI", "Gemini MCP", "XGBoost / SARIMAX", "T-SQL"],
+      metrics: ["99.09% Revenue Accuracy", ">86% Faster Analysis"]
     },
     {
-      id: "hotel-mgmt",
-      title: "Hotel Management & Booking System",
-      description: "Robust hotel system for handling real-time bookings, guest allocation, and comprehensive service management.",
-      tags: ["Full Stack", "Hospitality", "Booking Engine"],
-      metrics: ["Booking Logic", "Service Tracking"]
+      id: "proj-mgmt-csharp",
+      title: "Enterprise Project Management & Payroll Tool",
+      description:
+        "Custom enterprise management platform built with C#, Next.js, and MySQL to track employees, project resource allocation, and automated salary/payroll workflows.",
+      tags: ["C#", "Next.js", "MySQL", "Payroll Automation"],
+      metrics: ["Employee Allocation", "Automated Payroll"]
+    },
+    {
+      id: "legacy-elt",
+      title: "Legacy POS-to-SQL Server ELT Pipeline",
+      description:
+        "Automated Python API service that scans legacy flat-file POS exports, validates transactional schemas, and loads clean normalized records into Microsoft SQL Server.",
+      tags: ["Python", "SQL Server", "ELT Pipeline", "REST API"],
+      metrics: [">40% Lower Query Latency", "Zero ERP Downtime"]
     }
   ],
   certifications: [
-    { id: "c1", name: "SAP S/4HANA Private Cloud Practitioner", issuer: "SAP", date: "2025" },
-    { id: "c2", name: "S4HANA Training", issuer: "SAP", date: "2025" },
-    { id: "c3", name: "Advanced SQL for Data Science", issuer: "UCT", date: "2024" }
+    { id: "c1", name: "Building Generative AI Applications using Amazon Bedrock", issuer: "AWS", date: "2025" },
+    { id: "c2", name: "SAP S/4HANA Private Cloud Practitioner", issuer: "SAP", date: "2025" },
+    { id: "c3", name: "Data Engineering Foundations", issuer: "LinkedIn Learning", date: "2025" },
+    { id: "c4", name: "Data Analytics for Business Professionals", issuer: "LinkedIn Learning", date: "2025" }
   ],
   honors: [
-    { id: "h1", title: "20% Revenue Preservation", description: "Recognized for high-impact legacy system migration and API implementation for SEAT.", date: "2025" },
-    { id: "h2", title: "Process Improvement Excellence", description: "Lead consultant for City of Cape Town workflow optimization cutting turnaround by 40%.", date: "2024" }
+    {
+      id: "h1",
+      title: "99.09% Production Forecast Accuracy",
+      description:
+        "Delivered 99.09% factory revenue accuracy and prevented a 2,100+ drum peak-season stockout across 7,289 SKUs at O'Grady Coatings.",
+      date: "2026"
+    },
+    {
+      id: "h2",
+      title: "40% Process Throughput Lift",
+      description:
+        "Capstone Lead for City of Cape Town SAP HR workflow re-engineering, eliminating monthly backlogs and cutting turnaround from 5 to 3 days.",
+      date: "2025"
+    },
+    {
+      id: "h3",
+      title: "SHOWCO Education & Google Developers Committee",
+      description:
+        "Volunteer teaching digital literacy in underserved communities through SHOWCO Education and active contributor on the Google Developers Committee.",
+      date: "Community"
+    }
   ],
   socials: {
     github: "https://github.com/byTkeith",
